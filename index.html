@@ -1,0 +1,264 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedCRM | Painel Médico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-bg"></div>
+  <div class="app-shell" id="appShell">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__logo">M</div>
+        <div>
+          <h1>MedCRM</h1>
+          <p>Painel Clínico</p>
+        </div>
+      </div>
+
+      <nav class="menu" id="mainMenu">
+        <button class="menu__item menu__item--active" data-screen="overview">Visão Geral</button>
+        <button class="menu__item" data-screen="agenda">Agenda</button>
+        <button class="menu__item" data-screen="patients">Pacientes</button>
+        <button class="menu__item" data-screen="records">Prontuários</button>
+        <button class="menu__item" data-screen="prescriptions">Receitas</button>
+        <button class="menu__item" data-screen="financial">Financeiro</button>
+      </nav>
+
+      <div class="doctor-card">
+        <p class="doctor-card__title">Médico Responsável</p>
+        <h3 id="doctorCardName">Dr(a). não identificado</h3>
+        <p id="doctorCardCrm">CRM não informado</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="screenTitle">Dashboard Médico</h2>
+          <p id="screenDescription">Resumo da clínica para hoje, com visão rápida de pacientes e atendimentos.</p>
+        </div>
+        <button class="btn-primary" id="mainAction">+ Nova Consulta</button>
+      </header>
+
+      <section class="screen screen--active" id="screen-overview">
+        <div class="kpis" id="overviewKpis"></div>
+
+        <div class="grid">
+          <article class="panel panel--large">
+            <div class="panel__header">
+              <h3>Agenda do Dia</h3>
+              <button class="link-btn" data-go-screen="agenda">Ver agenda completa</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Horário</th>
+                    <th>Paciente</th>
+                    <th>Tipo</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="scheduleRows"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__header">
+              <h3>Alertas Clínicos</h3>
+            </div>
+            <ul class="alerts" id="alertsList"></ul>
+          </article>
+
+          <article class="panel">
+            <div class="panel__header">
+              <h3>Evolução Semanal</h3>
+            </div>
+            <div class="bars" id="weeklyBars"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__header">
+              <h3>Últimos Prontuários</h3>
+            </div>
+            <ul class="records" id="recordList"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-agenda">
+        <div class="panel">
+          <div class="panel__header">
+            <h3>Agenda Completa</h3>
+            <div class="chips" id="agendaFilters"></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Horário</th>
+                  <th>Paciente</th>
+                  <th>Canal</th>
+                  <th>Especialidade</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="agendaRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-patients">
+        <div class="split">
+          <article class="panel panel--soft">
+            <div class="panel__header">
+              <h3>Pacientes Ativos</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Paciente</th>
+                    <th>Idade</th>
+                    <th>Última Consulta</th>
+                    <th>Risco</th>
+                  </tr>
+                </thead>
+                <tbody id="patientsRows"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__header">
+              <h3>Perfil do Paciente</h3>
+            </div>
+            <div class="profile" id="patientProfile"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-records">
+        <div class="split">
+          <article class="panel">
+            <div class="panel__header">
+              <h3>Prontuários Recentes</h3>
+            </div>
+            <ul class="timeline" id="recordTimeline"></ul>
+          </article>
+
+          <article class="panel panel--soft">
+            <div class="panel__header">
+              <h3>Evolução Clínica</h3>
+            </div>
+            <div class="metrics" id="recordMetrics"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-prescriptions">
+        <div class="split">
+          <article class="panel panel--soft">
+            <div class="panel__header">
+              <h3>Receitas Emitidas</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Paciente</th>
+                    <th>Medicação</th>
+                    <th>Validade</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="prescriptionRows"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__header">
+              <h3>Resumo Terapêutico</h3>
+            </div>
+            <ul class="alerts" id="therapySummary"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-financial">
+        <div class="kpis" id="financialKpis"></div>
+        <div class="split">
+          <article class="panel">
+            <div class="panel__header">
+              <h3>Faturamento por Convênio</h3>
+            </div>
+            <div class="bars" id="billingBars"></div>
+          </article>
+
+          <article class="panel panel--soft">
+            <div class="panel__header">
+              <h3>Contas a Receber</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Convênio</th>
+                    <th>Vencimento</th>
+                    <th>Valor</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="receivableRows"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+  </div>
+
+  <div class="modal" id="actionModal" hidden>
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__header">
+        <h3 id="modalTitle">Nova ação</h3>
+        <button class="icon-btn" id="modalClose" type="button" aria-label="Fechar">✕</button>
+      </div>
+      <form id="modalForm" class="modal__form"></form>
+      <div class="modal__actions">
+        <button class="btn-secondary" id="modalCancel" type="button">Cancelar</button>
+        <button class="btn-primary" id="modalSave" type="submit" form="modalForm">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="cpfInfoModal" hidden>
+    <div class="modal__backdrop" id="cpfInfoBackdrop"></div>
+    <div class="modal__dialog modal__dialog--compact" role="dialog" aria-modal="true" aria-labelledby="cpfInfoTitle">
+      <div class="modal__header">
+        <h3 id="cpfInfoTitle">Dados do CPF</h3>
+      </div>
+      <div class="cpf-info" id="cpfInfoContent"></div>
+      <div class="modal__actions">
+        <button class="btn-primary" id="cpfInfoContinue" type="button">Voltar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
